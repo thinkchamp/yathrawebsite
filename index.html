@@ -1,0 +1,4184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YATHRA Solutions</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    /* Add the new CSS styles below, and note that the existing styles above have been omitted for brevity */
+    :root {
+      --primary: #1A1A1A;
+      --secondary: #5C5C5C;
+      --accent: #FFC107;
+      --accent-dark: #e6ac00;
+      --accent-light: #fff8e1;
+      --glass: rgba(255, 193, 7, 0.1);
+      --gradient: linear-gradient(135deg, var(--primary), #333);
+      --tech-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      --tech-accent: #00d4ff;
+      --tech-purple: #8b5cf6;
+      --tech-pink: #ec4899;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-dark);
+    }
+    
+    /* Disable text selection */
+    body {
+      -webkit-user-select: none; /* Safari */
+      -moz-user-select: none; /* Firefox */
+      -ms-user-select: none; /* IE10+/Edge */
+      user-select: none; /* Standard */
+    }
+    
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      animation: slideDown 0.8s ease forwards;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      color: #111;
+      display: flex;
+      align-items: center;
+    }
+    .navbar-brand span {
+      color: var(--primary);
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #333 !important;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover:after {
+      width: 100%;
+    }
+    .btn-quote {
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      border: none;
+      border-radius: 30px;
+      padding: 8px 20px;
+      color: #000;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-quote:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+      background-position: center;
+      background-size: cover;
+      padding: 60px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 70%);
+      z-index: 1;
+    }
+    .hero .container {
+      max-width: 1000px;
+      z-index: 2;
+      position: relative;
+    }
+    
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(45, 45, 45, 0.8);
+      backdrop-filter: blur(6px);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease forwards 0.3s;
+    }
+    
+    .tagline i {
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: scale(0.95);
+      animation: zoomIn 1s ease forwards 0.6s;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #e0e0e0;
+      margin-bottom: 25px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 1s ease forwards 1s;
+    }
+    .cta {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeUp 1s ease forwards 1.4s;
+    }
+    .btn-main, .btn-alt {
+        font-size: 1rem;
+        padding: 12px 28px;
+        border-radius: 30px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .btn-view-products {
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      border: none;
+      color: #000;
+      font-weight: 600;
+    }
+    
+    .btn-view-products:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(255, 193, 7, 0.4);
+    }
+    .btn-get-quote {
+      border: 2px solid #fff;
+      color: #fff;
+      background: transparent;
+      font-weight: 600;
+    }
+    .btn-get-quote:hover {
+      background: #fff;
+      color: #000;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(255, 255, 255, 0.2);
+    }
+    /* Badge Row */
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      z-index: 3;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      background: rgba(20,20,20,0.55);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      font-weight: 600;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: popIn 0.8s ease forwards 1.8s;
+      min-width: 140px;
+      justify-content: center;
+    }
+    .badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111;
+      background: var(--accent);
+      box-shadow: 0 6px 14px rgba(255,193,7,0.2);
+    }
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+      text-align: left;
+    }
+    .badge-text .title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .badge-text .sub {
+      font-size: 0.75rem;
+      color: #ddd;
+      font-weight: 400;
+    }
+    
+    /* IMPROVED Elevator Animation */
+    .elevator-animation {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      height: 200px;
+      z-index: 2;
+    }
+    
+    .elevator-animation .elevator-shaft {
+      position: relative;
+      width: 60px;
+      height: 180px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    
+    .elevator-animation .elevator-car {
+      position: absolute;
+      bottom: 0;
+      width: 50px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      border-radius: 4px;
+      left: 5px;
+      box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+      animation: elevatorMove 8s infinite ease-in-out;
+    }
+    
+    .elevator-animation .building-floors {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50px;
+      height: 180px;
+    }
+    
+    .elevator-animation .floor {
+      height: 36px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+      position: relative;
+    }
+    
+    .elevator-animation .floor::after {
+      content: attr(data-floor);
+      position: absolute;
+      right: -25px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+    
+    @keyframes elevatorMove {
+      0%, 100% { 
+        bottom: 0; 
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+      }
+      25% { 
+        bottom: 36px; 
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+      }
+      50% { 
+        bottom: 72px; 
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+      }
+      75% { 
+        bottom: 108px; 
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+      }
+      90% { 
+        bottom: 144px; 
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.9);
+      }
+    }
+    
+    /* About Section - Completely Redesigned */
+    .about {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      color: #333;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    .about .container {
+      position: relative;
+      z-index: 1;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section-header p {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      max-width: 700px;
+      margin: 15px auto 0;
+      font-weight: 300;
+    }
+    /* New About Section Design */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    .about-content {
+      padding-right: 20px;
+    }
+    .about-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .about-image {
+      position: relative;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .about-image:hover img {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+    .experience-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      color: #000;
+      padding: 20px;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+      animation: pulse 2s infinite;
+    }
+    .experience-badge .years {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .experience-badge .text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    /* Stats Section - Reduced spacing */
+    .stats-section {
+      background: linear-gradient(135deg, var(--primary), #2d2d2d);
+      border-radius: 20px;
+      padding: 30px 20px;
+      margin: 0 auto 0;
+      max-width: 1000px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wNSkiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.1;
+      z-index: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-item:hover {
+      transform: translateY(-10px);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+    .stat-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .stat-icon {
+      font-size: 2.5rem;
+      color: rgba(255, 193, 7, 0.3);
+      margin-bottom: 10px;
+    }
+    
+    /* Services Section - Redesigned */
+    .services {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #f8f9fa, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .services::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .services .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,193,7,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 16px;
+    }
+    
+    .service-card:hover::after {
+      opacity: 1;
+    }
+    
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .service-card:hover .service-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .service-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    .service-card p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+      flex-grow: 1;
+    }
+    
+    /* Service category badges */
+    .service-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 193, 7, 0.15);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    /* Why Choose Us Section - Reduced top spacing */
+    .why-choose {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #f0f2f5, #ffffff);
+      position: relative;
+      overflow: visible;
+      display: block;
+      clear: both;
+      z-index: 10;
+      border-top: 1px solid #eaeaea;
+    }
+    
+    .why-choose::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .why-choose .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .why-choose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 20px;
+    }
+    
+    .why-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Ensure cards are visible by default */
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+    
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    
+    .why-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .why-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .why-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .why-card:hover .why-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .why-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    .why-card p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+      flex-grow: 1;
+    }
+    
+    /* Technology Innovation Section */
+    .tech-innovation {
+      padding: 60px 0;
+      background: var(--tech-gradient);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tech-innovation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    .tech-innovation .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .section-header.tech-header h2 {
+      color: #fff;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .section-header.tech-header p {
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 800px;
+      margin: 0 auto 40px;
+      font-size: 1.2rem;
+    }
+    
+    /* Tech Hero Section */
+    .tech-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .tech-hero h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .tech-hero p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 15px;
+      text-align: center;
+      max-width: 800px;
+    }
+    
+    /* Tech Features Grid */
+    .tech-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 30px;
+      width: 100%;
+      /* Ensure content is visible */
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    
+    .tech-feature-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Ensure cards are visible */
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    
+    .tech-feature-card:hover {
+      transform: translateY(-15px);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .tech-feature-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tech-accent), var(--tech-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .tech-feature-card:hover .tech-feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .tech-feature-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    
+    .tech-feature-card p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    
+    .tech-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+    }
+    
+    .tech-metric-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--tech-accent);
+      margin-bottom: 5px;
+    }
+    
+    .tech-metric-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    /* Tech Interactive Demo */
+    .tech-demo {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tech-demo::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+      animation: rotate 20s linear infinite;
+    }
+    
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+    
+    .tech-demo-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .tech-demo-text h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    
+    .tech-demo-text p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    
+    .tech-features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .tech-features-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .tech-features-list li i {
+      color: var(--tech-accent);
+      font-size: 1.2rem;
+    }
+    
+    .tech-visual {
+      position: relative;
+      height: 350px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* IMPROVED Tech Elevator System */
+    .tech-elevator-system {
+      position: relative;
+      width: 300px;
+      height: 320px;
+    }
+    
+    .tech-elevator-system .elevator-shaft {
+      position: absolute;
+      width: 100px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      left: 100px;
+      overflow: hidden;
+    }
+    
+    .tech-elevator-system .elevator-car {
+      position: absolute;
+      width: 90px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--tech-accent), var(--tech-purple));
+      border-radius: 8px;
+      left: 105px;
+      bottom: 20px;
+      animation: techElevatorMove 12s infinite ease-in-out;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+    }
+    
+    .tech-elevator-system .elevator-car::after {
+      content: "▲";
+      font-size: 1.2rem;
+      animation: elevatorDirection 12s infinite;
+    }
+    
+    @keyframes techElevatorMove {
+      0%, 10% { 
+        bottom: 20px; 
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+      }
+      15%, 25% { 
+        bottom: 20px; 
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.7);
+      }
+      30%, 40% { 
+        bottom: 95px; 
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.7);
+      }
+      45%, 55% { 
+        bottom: 95px; 
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.9);
+      }
+      60%, 70% { 
+        bottom: 170px; 
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.7);
+      }
+      75%, 85% { 
+        bottom: 170px; 
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.9);
+      }
+      90%, 100% { 
+        bottom: 20px; 
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+      }
+    }
+    
+    @keyframes elevatorDirection {
+      0%, 20% { content: "▲"; }
+      25%, 45% { content: "▼"; }
+      50%, 70% { content: "▲"; }
+      75%, 95% { content: "▼"; }
+      100% { content: "▲"; }
+    }
+    
+    /* FIXED ELEVATOR ANIMATION ALIGNMENT */
+    .tech-elevator-system .floor-indicator {
+      position: absolute;
+      width: 80px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    
+    .tech-elevator-system .floor-indicator.active {
+      background: rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    }
+    
+    .tech-elevator-system .floor-indicator.floor-1 {
+      bottom: 20px;
+      left: 10px;
+    }
+    
+    .tech-elevator-system .floor-indicator.floor-2 {
+      bottom: 95px;
+      left: 10px;
+    }
+    
+    .tech-elevator-system .floor-indicator.floor-3 {
+      bottom: 170px;
+      left: 10px;
+    }
+    
+    .tech-elevator-system .floor-indicator.floor-4 {
+      bottom: 245px;
+      left: 10px;
+    }
+    
+    .tech-elevator-system .control-panel {
+      position: absolute;
+      width: 80px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+    
+    .tech-elevator-system .control-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .tech-elevator-system .control-button.active {
+      background: var(--tech-accent);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+    }
+    
+    .tech-elevator-system .control-button:hover {
+      background: var(--tech-accent);
+      transform: scale(1.1);
+    }
+    
+    /* Person Animation */
+    .tech-elevator-system .person {
+      position: absolute;
+      width: 20px;
+      height: 40px;
+      bottom: 20px;
+      left: 40px;
+      opacity: 0;
+      animation: personMove 12s infinite ease-in-out;
+      z-index: 10;
+    }
+    
+    .tech-elevator-system .person-head {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      top: 0;
+      left: 4px;
+    }
+    
+    .tech-elevator-system .person-body {
+      position: absolute;
+      width: 16px;
+      height: 24px;
+      background: #fff;
+      border-radius: 4px 4px 0 0;
+      top: 12px;
+      left: 2px;
+    }
+    
+    @keyframes personMove {
+      0%, 10% { 
+        left: 40px; 
+        bottom: 20px; 
+        opacity: 0; 
+      }
+      15%, 20% { 
+        left: 40px; 
+        bottom: 20px; 
+        opacity: 1; 
+      }
+      25%, 30% { 
+        left: 105px; 
+        bottom: 20px; 
+        opacity: 1; 
+      }
+      35%, 40% { 
+        left: 105px; 
+        bottom: 20px; 
+        opacity: 0; 
+      }
+      45%, 50% { 
+        left: 105px; 
+        bottom: 95px; 
+        opacity: 0; 
+      }
+      55%, 60% { 
+        left: 105px; 
+        bottom: 95px; 
+        opacity: 1; 
+      }
+      65%, 70% { 
+        left: 170px; 
+        bottom: 95px; 
+        opacity: 1; 
+      }
+      75%, 80% { 
+        left: 170px; 
+        bottom: 95px; 
+        opacity: 0; 
+      }
+      85%, 90% { 
+        left: 170px; 
+        bottom: 170px; 
+        opacity: 0; 
+      }
+      95%, 100% { 
+        left: 170px; 
+        bottom: 170px; 
+        opacity: 1; 
+      }
+    }
+    
+    /* Floor Lights */
+    .tech-elevator-system .floor-light {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+    
+    .tech-elevator-system .floor-light.on {
+      background: var(--tech-accent);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+    }
+    
+    .tech-elevator-system .floor-light.light-1 {
+      bottom: 30px;
+      left: 120px;
+    }
+    
+    .tech-elevator-system .floor-light.light-2 {
+      bottom: 105px;
+      left: 120px;
+    }
+    
+    .tech-elevator-system .floor-light.light-3 {
+      bottom: 180px;
+      left: 120px;
+    }
+    
+    .tech-elevator-system .floor-light.light-4 {
+      bottom: 255px;
+      left: 120px;
+    }
+    
+    /* Door Animation */
+    .tech-elevator-system .elevator-door {
+      position: absolute;
+      width: 45px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(200, 200, 200, 0.9));
+      border-radius: 4px;
+      top: 0;
+      transform-origin: center;
+      animation: doorOpenClose 12s infinite ease-in-out;
+    }
+    
+    .tech-elevator-system .elevator-door.left {
+      left: 0;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .tech-elevator-system .elevator-door.right {
+      right: 0;
+      border-left: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    @keyframes doorOpenClose {
+      0%, 10% { 
+        transform: rotateY(0deg); 
+      }
+      15%, 25% { 
+        transform: rotateY(-70deg); 
+      }
+      30%, 40% { 
+        transform: rotateY(-70deg); 
+      }
+      45%, 55% { 
+        transform: rotateY(0deg); 
+      }
+      60%, 70% { 
+        transform: rotateY(0deg); 
+      }
+      75%, 85% { 
+        transform: rotateY(70deg); 
+      }
+      90%, 100% { 
+        transform: rotateY(0deg); 
+      }
+    }
+    
+    .tech-cta {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .tech-cta .btn {
+      background: linear-gradient(135deg, var(--tech-accent), var(--tech-purple));
+      color: #fff;
+      font-weight: 700;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+    }
+    
+    .tech-cta .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+    }
+    
+    /* Product Showcase Section - Fixed display issues */
+    .products {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .products::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .products .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .product-filter {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    
+    .filter-btn {
+      padding: 8px 20px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      /* Ensure products are visible by default */
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s ease;
+      position: relative;
+      /* Ensure product cards are visible by default */
+      opacity: 1 !important;
+      transform: none !important;
+      display: block !important;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .product-content {
+      padding: 25px;
+    }
+    
+    .product-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .product-content p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .product-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .product-features span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      background: rgba(0, 0, 0, 0.05);
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+    
+    .product-features span i {
+      color: var(--accent);
+    }
+    
+    /* Safety Standards Section */
+    .safety-standards {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #f8f9fa, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .safety-standards::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .safety-standards .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .safety-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .safety-visual {
+      position: relative;
+    }
+    
+    .safety-animation {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), transparent);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .safety-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 35px rgba(255, 193, 7, 0.3);
+      animation: pulse 3s infinite;
+    }
+    
+    .safety-icon {
+      font-size: 2rem;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    
+    .safety-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #000;
+    }
+    
+    .safety-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .safety-info p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    
+    .safety-features {
+      display: grid;
+      gap: 15px;
+    }
+    
+    .safety-feature {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    
+    .safety-feature-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    
+    .safety-feature-content h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    
+    .safety-feature-content p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.5;
+      margin: 0;
+    }
+    
+    /* Nationwide Presence Section */
+    .nationwide-presence {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #f8f9fa, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nationwide-presence::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .nationwide-presence .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .presence-content {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .india-map {
+      position: relative;
+      height: 300px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/India_map_with_states_and_territories_numbered.svg/1200px-India_map_with_states_and_territories_numbered.svg.png') center/contain no-repeat;
+      margin-bottom: 15px;
+    }
+    
+    .location-marker {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      animation: pulse 2s infinite;
+    }
+    
+    .location-marker.mumbai {
+      top: 60%;
+      left: 35%;
+    }
+    
+    .location-marker.delhi {
+      top: 25%;
+      left: 50%;
+    }
+    
+    .location-marker.bangalore {
+      top: 65%;
+      left: 45%;
+    }
+    
+    .location-marker.kolkata {
+      top: 40%;
+      left: 70%;
+    }
+    
+    .location-marker.chennai {
+      top: 75%;
+      left: 55%;
+    }
+    
+    .presence-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .presence-stat {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255, 193, 7, 0.1);
+      border-radius: 16px;
+    }
+    
+    .presence-stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    
+    .presence-stat-text {
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    
+    .presence-cities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    
+    .presence-city {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .presence-city:hover {
+      background: rgba(255, 193, 7, 0.1);
+      transform: translateY(-3px);
+    }
+    
+    .presence-city i {
+      color: var(--accent);
+    }
+    
+    /* Testimonials Section - Carousel Design */
+    .testimonials {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      position: relative;
+    }
+    
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .testimonials .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .testimonials-carousel {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      height: 100%;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 60px;
+      color: rgba(255, 193, 7, 0.2);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    
+    .testimonial-content {
+      margin-bottom: 15px;
+      font-style: italic;
+      color: #555;
+      line-height: 1.6;
+      padding-left: 20px;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .author-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-light);
+    }
+    
+    .author-info h4 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    
+    .author-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    
+    .carousel-indicators {
+      bottom: -50px;
+    }
+    
+    .carousel-indicators [data-bs-target] {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      margin: 0 5px;
+    }
+    
+    .carousel-indicators .active {
+      background-color: var(--accent);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+    }
+    
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wNSkiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    .cta-section .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+    
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+    
+    .cta-section p {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+    
+    .btn-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      color: #000;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      text-decoration: none;
+    }
+    
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+      z-index: -1;
+    }
+    
+    .btn-cta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 193, 7, 0.4);
+    }
+    
+    .btn-cta:hover::before {
+      transform: translateX(0);
+    }
+    
+    /* Enhanced Contact Form */
+    .contact-form {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+    }
+    
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #aaa;
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 0;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+    
+    .footer-column h3 {
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      font-size: 0.9rem;
+    }
+    
+    /* Animations */
+    @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes zoomIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Modal */
+    .custom-modal {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+    }
+    .custom-modal.show {
+      display: flex;
+    }
+    .custom-modal-content {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 450px;
+      width: 90%;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+      color: #333;
+    }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+    .close-btn:hover {
+      color: var(--accent);
+      transform: rotate(90deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .icon-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-size: 1.8rem;
+      margin: 0 auto 15px;
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-call {
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-call:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 193, 7, 0.3);
+    }
+    
+    /* NEW: People Elevator Animation Section */
+    .people-elevator-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #f8f9fa, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .people-elevator-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsIDE5MywgNywgMC4wMykiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    .people-elevator-section .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .elevator-demo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+    }
+    
+    .elevator-building {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(to bottom, #e0e0e0, #f5f5f5);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .elevator-shaft-demo {
+      position: absolute;
+      width: 120px;
+      height: 350px;
+      background: rgba(0, 0, 0, 0.1);
+      border: 3px solid #333;
+      border-radius: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 25px;
+      overflow: hidden;
+    }
+    
+    .elevator-car-demo {
+      position: absolute;
+      width: 110px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--accent), #FFD700);
+      border-radius: 6px;
+      left: 5px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+      animation: elevatorCarMove 10s infinite ease-in-out;
+    }
+    
+    .elevator-car-demo .elevator-door {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f0f0f0, #d0d0d0);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .elevator-car-demo .elevator-door.left {
+      width: 50%;
+      left: 0;
+      transform-origin: left center;
+      animation: leftDoorOpen 10s infinite ease-in-out;
+    }
+    
+    .elevator-car-demo .elevator-door.right {
+      width: 50%;
+      right: 0;
+      transform-origin: right center;
+      animation: rightDoorOpen 10s infinite ease-in-out;
+    }
+    
+    .elevator-car-demo .elevator-light {
+      position: absolute;
+      top: 10px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ff3333;
+      box-shadow: 0 0 10px rgba(255, 51, 51, 0.7);
+      animation: elevatorLightBlink 10s infinite;
+    }
+    
+    .elevator-car-demo .elevator-light.left-light {
+      left: 15px;
+    }
+    
+    .elevator-car-demo .elevator-light.right-light {
+      right: 15px;
+    }
+    
+    @keyframes elevatorCarMove {
+      0%, 20% { bottom: 10px; }
+      25%, 45% { bottom: 130px; }
+      50%, 70% { bottom: 250px; }
+      75%, 95% { bottom: 10px; }
+      100% { bottom: 10px; }
+    }
+    
+    @keyframes leftDoorOpen {
+      0%, 20% { transform: rotateY(0deg); }
+      22%, 28% { transform: rotateY(-70deg); }
+      30%, 40% { transform: rotateY(-70deg); }
+      42%, 48% { transform: rotateY(0deg); }
+      50%, 70% { transform: rotateY(0deg); }
+      72%, 78% { transform: rotateY(-70deg); }
+      80%, 90% { transform: rotateY(-70deg); }
+      92%, 98% { transform: rotateY(0deg); }
+      100% { transform: rotateY(0deg); }
+    }
+    
+    @keyframes rightDoorOpen {
+      0%, 20% { transform: rotateY(0deg); }
+      22%, 28% { transform: rotateY(70deg); }
+      30%, 40% { transform: rotateY(70deg); }
+      42%, 48% { transform: rotateY(0deg); }
+      50%, 70% { transform: rotateY(0deg); }
+      72%, 78% { transform: rotateY(70deg); }
+      80%, 90% { transform: rotateY(70deg); }
+      92%, 98% { transform: rotateY(0deg); }
+      100% { transform: rotateY(0deg); }
+    }
+    
+    @keyframes elevatorLightBlink {
+      0%, 20% { background: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.7); }
+      22%, 28% { background: #33ff33; box-shadow: 0 0 10px rgba(51, 255, 51, 0.7); }
+      30%, 40% { background: #33ff33; box-shadow: 0 0 10px rgba(51, 255, 51, 0.7); }
+      42%, 48% { background: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.7); }
+      50%, 70% { background: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.7); }
+      72%, 78% { background: #33ff33; box-shadow: 0 0 10px rgba(51, 255, 51, 0.7); }
+      80%, 90% { background: #33ff33; box-shadow: 0 0 10px rgba(51, 255, 51, 0.7); }
+      92%, 98% { background: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.7); }
+      100% { background: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.7); }
+    }
+    
+    .building-floors-demo {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .floor-demo {
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    
+    .floor-demo.floor-1 { bottom: 90px; }
+    .floor-demo.floor-2 { bottom: 210px; }
+    .floor-demo.floor-3 { bottom: 330px; }
+    
+    .people-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    
+    .person {
+      position: absolute;
+      width: 20px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .person-head {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #333;
+    }
+    
+    .person-body {
+      width: 16px;
+      height: 24px;
+      background: #555;
+      border-radius: 4px 4px 0 0;
+    }
+    
+    /* Person 1 - Entering elevator at ground floor */
+    .person.person-1 {
+      left: 100px;
+      bottom: 20px;
+      animation: person1Move 10s infinite ease-in-out;
+    }
+    
+    @keyframes person1Move {
+      0%, 20% { left: 100px; bottom: 20px; opacity: 1; }
+      22%, 28% { left: 145px; bottom: 20px; opacity: 1; }
+      30%, 40% { left: 145px; bottom: 20px; opacity: 0; }
+      42%, 48% { left: 145px; bottom: 20px; opacity: 0; }
+      50%, 70% { left: 145px; bottom: 130px; opacity: 0; }
+      72%, 78% { left: 145px; bottom: 130px; opacity: 1; }
+      80%, 90% { left: 145px; bottom: 130px; opacity: 1; }
+      92%, 98% { left: 200px; bottom: 130px; opacity: 1; }
+      100% { left: 200px; bottom: 130px; opacity: 1; }
+    }
+    
+    /* Person 2 - Exiting elevator at second floor */
+    .person.person-2 {
+      right: 100px;
+      bottom: 130px;
+      animation: person2Move 10s infinite ease-in-out;
+    }
+    
+    @keyframes person2Move {
+      0%, 20% { right: 100px; bottom: 130px; opacity: 0; }
+      22%, 28% { right: 100px; bottom: 130px; opacity: 0; }
+      30%, 40% { right: 100px; bottom: 130px; opacity: 1; }
+      42%, 48% { right: 145px; bottom: 130px; opacity: 1; }
+      50%, 70% { right: 145px; bottom: 130px; opacity: 0; }
+      72%, 78% { right: 145px; bottom: 250px; opacity: 0; }
+      80%, 90% { right: 145px; bottom: 250px; opacity: 1; }
+      92%, 98% { right: 145px; bottom: 250px; opacity: 1; }
+      100% { right: 200px; bottom: 250px; opacity: 1; }
+    }
+    
+    /* Person 3 - Entering elevator at second floor */
+    .person.person-3 {
+      left: 100px;
+      bottom: 250px;
+      animation: person3Move 10s infinite ease-in-out;
+    }
+    
+    @keyframes person3Move {
+      0%, 20% { left: 100px; bottom: 250px; opacity: 0; }
+      22%, 28% { left: 100px; bottom: 250px; opacity: 0; }
+      30%, 40% { left: 100px; bottom: 250px; opacity: 1; }
+      42%, 48% { left: 145px; bottom: 250px; opacity: 1; }
+      50%, 70% { left: 145px; bottom: 250px; opacity: 0; }
+      72%, 78% { left: 145px; bottom: 250px; opacity: 0; }
+      80%, 90% { left: 145px; bottom: 20px; opacity: 0; }
+      92%, 98% { left: 145px; bottom: 20px; opacity: 1; }
+      100% { left: 200px; bottom: 20px; opacity: 1; }
+    }
+    
+    .elevator-status {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    .safety-features-list {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .safety-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 193, 7, 0.1);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    
+    .safety-feature-item i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    
+    /* Responsive Media Queries */
+    @media (max-width: 1200px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .why-choose-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .tech-features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .safety-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .safety-visual {
+        order: 2;
+      }
+      
+      .safety-info {
+        order: 1;
+      }
+      
+      .presence-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .presence-cities {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+      .badge-row {
+        gap: 12px;
+      }
+      .section-header h2 {
+        font-size: 2.8rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .about-content {
+        padding-right: 0;
+        order: 2;
+      }
+      .about-image {
+        order: 1;
+      }
+      .experience-badge {
+        right: 0;
+        left: 0;
+        margin: 0 auto;
+        bottom: -30px;
+      }
+      
+      /* Testimonials Carousel Responsive */
+      .testimonials-carousel .carousel-inner .carousel-item > div {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+      
+      .testimonial-card {
+        max-width: 45%;
+      }
+      
+      .tech-demo-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .tech-visual {
+        height: 300px;
+      }
+      
+      /* People elevator demo responsive */
+      .elevator-building {
+        width: 350px;
+        height: 350px;
+      }
+      
+      .elevator-shaft-demo {
+        height: 300px;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero {
+        padding: 40px 12px;
+      }
+      .hero h1 {
+        font-size: 36px;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .cta {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .badge-row {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .badge {
+        width: 100%;
+        max-width: 280px;
+      }
+      .section-header h2 {
+        font-size: 2.3rem;
+      }
+      
+      /* Testimonials Carousel Mobile */
+      .testimonials-carousel .carousel-inner .carousel-item > div {
+        display: block;
+      }
+      
+      .testimonial-card {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+      
+      /* Footer Responsive */
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .social-links {
+        justify-content: center;
+      }
+      
+      .why-choose-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .tech-features {
+        grid-template-columns: 1fr;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .product-filter {
+        flex-wrap: wrap;
+      }
+      
+      .presence-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .presence-cities {
+        grid-template-columns: 1fr;
+      }
+      
+      /* Hide elevator animation on mobile */
+      .elevator-animation {
+        display: none;
+      }
+      
+      .tech-demo-content {
+        gap: 30px;
+      }
+      
+      .tech-visual {
+        height: 250px;
+      }
+      
+      .tech-elevator-system {
+        transform: scale(0.8);
+      }
+      
+      /* People elevator demo mobile */
+      .elevator-building {
+        width: 300px;
+        height: 300px;
+      }
+      
+      .elevator-shaft-demo {
+        height: 250px;
+      }
+      
+      .safety-features-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .hero p {
+        font-size: 0.95rem;
+      }
+      .btn-main, .btn-alt {
+        font-size: 0.9rem;
+        padding: 10px 22px;
+      }
+      .badge {
+        padding: 8px 14px;
+      }
+      .badge-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+      }
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      .section-header h2::after {
+        width: 80px;
+      }
+      
+      .tech-feature-card {
+        padding: 20px 15px;
+      }
+      
+      .tech-feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+      
+      .tech-feature-card h3 {
+        font-size: 1.4rem;
+      }
+      
+      .tech-demo {
+        padding: 20px 15px;
+      }
+      
+      .tech-demo-text h3 {
+        font-size: 1.8rem;
+      }
+      
+      /* People elevator demo small mobile */
+      .elevator-building {
+        width: 250px;
+        height: 250px;
+      }
+      
+      .elevator-shaft-demo {
+        height: 200px;
+        width: 80px;
+      }
+      
+      .elevator-car-demo {
+        width: 70px;
+        height: 50px;
+      }
+      
+      .person {
+        transform: scale(0.8);
+      }
+    }
+    
+    /* Security features to disable right-click and view source */
+    .no-select {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    .no-context-menu {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="no-select">
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="static/images/logo.png" alt="YATHRA Logo" style="height:34px;">
+
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          <li class="nav-item"><a class="btn btn-quote" href="#">Get Quote</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="container">
+      <div class="tagline">
+        <i class="bi bi-award-fill"></i>
+        <span>India's Premier Vertical Transport Solutions</span>
+      </div>
+      <h1>Engineering Tomorrow's <span>Vertical World.</span></h1>
+      <p>
+        Harnessing cutting-edge technology to deliver safer, smarter, and more efficient elevator systems for any building.
+      </p>
+      
+      <div class="cta">
+        <a href="#" class="btn btn-view-products">View Our Products</a>
+        <a href="#" class="btn btn-get-quote">Get a Quote</a>
+      </div>
+      
+      <div class="badge-row">
+        <div class="badge">
+          <div class="badge-icon">🇮🇳</div>
+          <div class="badge-text">
+            <span class="title">MAKE IN INDIA</span>
+            <span class="sub">Proudly manufactured</span>
+          </div>
+        </div>
+        <div class="badge">
+          <div class="badge-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <div class="badge-text">
+            <span class="title">ISO Certified</span>
+          </div>
+        </div>
+        <div class="badge">
+          <div class="badge-icon"><i class="bi bi-star-fill"></i></div>
+          <div class="badge-text">
+            <span class="title">Google Rating</span>
+            <span class="sub">4.9 / 5</span>
+          </div>
+        </div>
+        <div class="badge">
+          <div class="badge-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="badge-text">
+            <span class="title">PAN INDIA</span>
+            <span class="sub">42+ Cities</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Added elevator animation -->
+      <div class="elevator-animation">
+        <div class="elevator-shaft">
+          <div class="elevator-car"></div>
+        </div>
+        <div class="building-floors">
+          <div class="floor" data-floor="5"></div>
+          <div class="floor" data-floor="4"></div>
+          <div class="floor" data-floor="3"></div>
+          <div class="floor" data-floor="2"></div>
+          <div class="floor" data-floor="1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About YATHRA Solutions</h2>
+        <p>Pioneering excellence in vertical transport technology across India</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-content">
+          <h3>Elevating India, One Building at a Time</h3>
+          <p>
+            At <span class="highlight">YATHRA Solutions</span>, we are redefining vertical mobility with innovative elevator and escalator systems designed for modern India. With a focus on <span class="highlight">safety, reliability, and cutting-edge technology</span>, we deliver solutions that transform how people move through buildings.
+          </p>
+          <p>
+            Founded with a vision to make world-class vertical transport accessible across India, we combine German engineering precision with Indian manufacturing excellence. Our team of experienced engineers and technicians ensures every installation meets the highest standards of quality and performance.
+          </p>
+          <a href="#" class="btn btn-view-products">Discover Our Story</a>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="YATHRA Elevator Installation">
+          <div class="experience-badge">
+            <div class="years">12+</div>
+            <div class="text">Years Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-building"></i>
+            </div>
+            <div class="stat-number" data-count="2500">0</div>
+            <div class="stat-text">Installations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="stat-number" data-count="42">0</div>
+            <div class="stat-text">Cities</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-emoji-smile-fill"></i>
+            </div>
+            <div class="stat-number" data-count="98">0</div>
+            <div class="stat-text">Satisfaction %</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-number" data-count="350">0</div>
+            <div class="stat-text">Team Members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- NEW: People Elevator Animation Section -->
+  <section class="people-elevator-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Safe Elevator Experience</h2>
+        <p>Witness our commitment to safety with our interactive elevator demonstration</p>
+      </div>
+      
+      <div class="elevator-demo-container">
+        <div class="elevator-building">
+          <div class="elevator-shaft-demo">
+            <div class="elevator-car-demo">
+              <div class="elevator-door left"></div>
+              <div class="elevator-door right"></div>
+              <div class="elevator-light left-light"></div>
+              <div class="elevator-light right-light"></div>
+            </div>
+          </div>
+          
+          <div class="building-floors-demo">
+            <div class="floor-demo floor-1"></div>
+            <div class="floor-demo floor-2"></div>
+            <div class="floor-demo floor-3"></div>
+          </div>
+          
+          <div class="people-container">
+            <div class="person person-1">
+              <div class="person-head"></div>
+              <div class="person-body"></div>
+            </div>
+            <div class="person person-2">
+              <div class="person-head"></div>
+              <div class="person-body"></div>
+            </div>
+            <div class="person person-3">
+              <div class="person-head"></div>
+              <div class="person-body"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="elevator-status">Safe and Secure Vertical Transportation</div>
+        
+        <div class="safety-features-list">
+          <div class="safety-feature-item">
+            <i class="bi bi-shield-check"></i>
+            <span>Advanced Safety Sensors</span>
+          </div>
+          <div class="safety-feature-item">
+            <i class="bi bi-speedometer2"></i>
+            <span>Smooth Acceleration</span>
+          </div>
+          <div class="safety-feature-item">
+            <i class="bi bi-door-closed"></i>
+            <span>Automatic Door Controls</span>
+          </div>
+          <div class="safety-feature-item">
+            <i class="bi bi-broadcast"></i>
+            <span>Real-time Monitoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Premium Services</h2>
+        <p>Comprehensive vertical transport solutions for every need</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card animate__animated animate__fadeInUp">
+          <div class="service-badge">Support</div>
+          <div class="service-icon">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h3>24/7 Emergency Support</h3>
+          <p>Round-the-clock service with <30min response time</p>
+        </div>
+        
+        <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+          <div class="service-badge">Technology</div>
+          <div class="service-icon">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <h3>IoT-Enabled Monitoring</h3>
+          <p>Smart monitoring with predictive maintenance</p>
+        </div>
+        
+        <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+          <div class="service-badge">Innovation</div>
+          <div class="service-icon">
+            <i class="bi bi-hand-index"></i>
+          </div>
+          <h3>Touchless Controls</h3>
+          <p>Hygienic operation with voice & app controls</p>
+        </div>
+        
+        <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+          <div class="service-badge">Service</div>
+          <div class="service-icon">
+            <i class="bi bi-lightning-charge"></i>
+          </div>
+          <h3>Fast Installation</h3>
+          <p>Professional setup in under 2 weeks</p>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <a href="#" class="btn btn-view-products">Explore All Services</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Why Choose Us Section -->
+  <section class="why-choose">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose YATHRA Solutions</h2>
+        <p>Setting the standard in vertical transportation excellence</p>
+      </div>
+      
+      <div class="why-choose-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-award-fill"></i>
+          </div>
+          <h3>Unmatched Expertise</h3>
+          <p>12+ years of specialized experience with 2500+ successful installations across India</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h3>Superior Safety Standards</h3>
+          <p>Exceeding international safety regulations with advanced safety features and regular audits</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-lightning-charge"></i>
+          </div>
+          <h3>Cutting-Edge Technology</h3>
+          <p>IoT-enabled systems with predictive maintenance and energy-efficient designs</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h3>24/7 Emergency Support</h3>
+          <p>Round-the-clock service with industry-leading response time under 30 minutes</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-gear-wide-connected"></i>
+          </div>
+          <h3>Customized Solutions</h3>
+          <p>Tailored elevator designs to match your building's architecture and specific requirements</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="bi bi-currency-rupee"></i>
+          </div>
+          <h3>Cost-Effective</h3>
+          <p>Competitive pricing with flexible financing options and excellent ROI through energy savings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Technology Innovation Section -->
+  <section class="tech-innovation">
+    <div class="container">
+      <div class="section-header tech-header">
+        <h2>Revolutionary Technology</h2>
+        <p>Pioneering the future of vertical transportation with cutting-edge innovations</p>
+      </div>
+      
+      <!-- Tech Hero Section -->
+      <div class="tech-hero">
+        <h3>Smart Elevator Ecosystem</h3>
+        <p>Our integrated platform connects elevators, building management, and user devices to create a seamless vertical transportation experience.</p>
+      </div>
+      
+      <!-- Tech Features Grid -->
+      <div class="tech-features">
+        <div class="tech-feature-card">
+          <div class="tech-feature-icon">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <h3>AI-Powered Intelligence</h3>
+          <p>Advanced machine learning algorithms optimize elevator traffic flow, reducing wait times by up to 40%</p>
+          <div class="tech-metric">
+            <span class="tech-metric-value">40%</span>
+            <span class="tech-metric-label">Faster Response</span>
+          </div>
+        </div>
+        
+        <div class="tech-feature-card">
+          <div class="tech-feature-icon">
+            <i class="bi bi-lightning-charge"></i>
+          </div>
+          <h3>Energy Regeneration</h3>
+          <p>Captures and reuses energy during operation, reducing power consumption by up to 70%</p>
+          <div class="tech-metric">
+            <span class="tech-metric-value">70%</span>
+            <span class="tech-metric-label">Energy Saved</span>
+          </div>
+        </div>
+        
+        <div class="tech-feature-card">
+          <div class="tech-feature-icon">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h3>Quantum Safety</h3>
+          <p>Multi-layered security systems with real-time monitoring and predictive failure detection</p>
+          <div class="tech-metric">
+            <span class="tech-metric-value">99.9%</span>
+            <span class="tech-metric-label">Uptime</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tech Interactive Demo -->
+      <div class="tech-demo">
+        <div class="tech-demo-content">
+          <div class="tech-demo-text">
+            <h3>Interactive Technology</h3>
+            <p>Experience our cutting-edge elevator systems with real-time monitoring, predictive maintenance, and intelligent controls.</p>
+            <ul class="tech-features-list">
+              <li><i class="bi bi-check-circle-fill"></i> Real-time monitoring and diagnostics</li>
+              <li><i class="bi bi-check-circle-fill"></i> Predictive maintenance algorithms</li>
+              <li><i class="bi bi-check-circle-fill"></i> Touchless and voice-activated controls</li>
+              <li><i class="bi bi-check-circle-fill"></i> Destination optimization systems</li>
+              <li><i class="bi bi-check-circle-fill"></i> Emergency response protocols</li>
+            </ul>
+          </div>
+          <div class="tech-visual">
+            <div class="tech-elevator-system">
+              <div class="elevator-shaft">
+                <div class="elevator-car">
+                  <div class="elevator-door left"></div>
+                  <div class="elevator-door right"></div>
+                </div>
+              </div>
+              <div class="floor-indicator floor-1">1F</div>
+              <div class="floor-indicator floor-2">2F</div>
+              <div class="floor-indicator floor-3">3F</div>
+              <div class="floor-indicator floor-4">4F</div>
+              <div class="control-panel">
+                <button class="control-button">1</button>
+                <button class="control-button">2</button>
+                <button class="control-button">3</button>
+                <button class="control-button">4</button>
+              </div>
+              
+              <!-- Person Animation -->
+              <div class="person">
+                <div class="person-head"></div>
+                <div class="person-body"></div>
+              </div>
+              
+              <!-- Floor Lights -->
+              <div class="floor-light light-1"></div>
+              <div class="floor-light light-2"></div>
+              <div class="floor-light light-3"></div>
+              <div class="floor-light light-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tech-cta">
+        <a href="#" class="btn">Experience Our Technology</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Product Showcase Section -->
+  <section class="products">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Product Range</h2>
+        <p>Innovative vertical transport solutions for every building type</p>
+      </div>
+      
+      <div class="product-filter">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="industrial">Industrial</button>
+      </div>
+      
+      <div class="products-grid">
+        <div class="product-card" data-category="commercial">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Passenger Elevator">
+            <div class="product-badge">Best Seller</div>
+          </div>
+          <div class="product-content">
+            <h3>Passenger Elevators</h3>
+            <p>High-performance elevators designed for commercial buildings with heavy traffic</p>
+            <div class="product-features">
+              <span><i class="bi bi-speedometer2"></i> Speed: 1.5-4.0 m/s</span>
+              <span><i class="bi bi-people-fill"></i> Capacity: 4-26 persons</span>
+              <span><i class="bi bi-building"></i> Up to 50 floors</span>
+            </div>
+            <a href="#" class="btn btn-view-products">View Details</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="residential">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Home Elevator">
+            <div class="product-badge">Space Saving</div>
+          </div>
+          <div class="product-content">
+            <h3>Home Elevators</h3>
+            <p>Compact and stylish elevators designed for modern residential spaces</p>
+            <div class="product-features">
+              <span><i class="bi bi-rulers"></i> Minimal pit required</span>
+              <span><i class="bi bi-lightning"></i> Energy efficient</span>
+              <span><i class="bi bi-palette"></i> Customizable design</span>
+            </div>
+            <a href="#" class="btn btn-view-products">View Details</a>
+          </div>
+        </div>
+        
+        <div class="product-card" data-category="industrial">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Freight Elevator">
+            <div class="product-badge">Heavy Duty</div>
+          </div>
+          <div class="product-content">
+            <h3>Freight Elevators</h3>
+            <p>Robust elevators designed for moving goods in industrial and commercial settings</p>
+            <div class="product-features">
+              <span><i class="bi bi-box-seam"></i> Capacity: 1-5 tons</span>
+              <span><i class="bi bi-hammer"></i> Durable construction</span>
+              <span><i class="bi bi-gear-wide-connected"></i> Custom sizes</span>
+            </div>
+            <a href="#" class="btn btn-view-products">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <a href="#" class="btn btn-view-products">View All Products</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Safety Standards Section -->
+  <section class="safety-standards">
+    <div class="container">
+      <div class="section-header">
+        <h2>Uncompromising Safety</h2>
+        <p>Setting industry benchmarks in elevator safety and reliability</p>
+      </div>
+      
+      <div class="safety-content">
+        <div class="safety-visual">
+          <div class="safety-animation">
+            <div class="safety-circle">
+              <div class="safety-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div class="safety-text">100% Safety Record</div>
+            </div>
+          </div>
+        </div>
+        <div class="safety-info">
+          <h3>Safety First Approach</h3>
+          <p>At YATHRA Solutions, safety is not just a feature—it's our foundation. Every elevator we install meets or exceeds international safety standards.</p>
+          
+          <div class="safety-features">
+            <div class="safety-feature">
+              <div class="safety-feature-icon">
+                <i class="bi bi-award-fill"></i>
+              </div>
+              <div class="safety-feature-content">
+                <h4>International Certifications</h4>
+                <p>ISO 9001, ISO 14001, and OHSAS 18001 certified manufacturing processes</p>
+              </div>
+            </div>
+            
+            <div class="safety-feature">
+              <div class="safety-feature-icon">
+                <i class="bi bi-bug-fill"></i>
+              </div>
+              <div class="safety-feature-content">
+                <h4>Regular Safety Audits</h4>
+                <p>Quarterly safety inspections and annual third-party audits</p>
+              </div>
+            </div>
+            
+            <div class="safety-feature">
+              <div class="safety-feature-icon">
+                <i class="bi bi-person-check-fill"></i>
+              </div>
+              <div class="safety-feature-content">
+                <h4>Expert Technicians</h4>
+                <p>All technicians are certified and undergo regular safety training</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="#" class="btn btn-view-products">Download Safety Certificate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Nationwide Presence Section -->
+  <section class="nationwide-presence">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pan India Presence</h2>
+        <p>Serving customers across the length and breadth of India</p>
+      </div>
+      
+      <div class="presence-content">
+        <div class="india-map">
+          <div class="location-marker mumbai" title="Mumbai"></div>
+          <div class="location-marker delhi" title="Delhi"></div>
+          <div class="location-marker bangalore" title="Bangalore"></div>
+          <div class="location-marker kolkata" title="Kolkata"></div>
+          <div class="location-marker chennai" title="Chennai"></div>
+        </div>
+        
+        <div class="presence-stats">
+          <div class="presence-stat">
+            <div class="presence-stat-number">42+</div>
+            <div class="presence-stat-text">Cities</div>
+          </div>
+          <div class="presence-stat">
+            <div class="presence-stat-number">15</div>
+            <div class="presence-stat-text">States</div>
+          </div>
+          <div class="presence-stat">
+            <div class="presence-stat-number">24</div>
+            <div class="presence-stat-text">Service Centers</div>
+          </div>
+          <div class="presence-stat">
+            <div class="presence-stat-number">350+</div>
+            <div class="presence-stat-text">Technicians</div>
+          </div>
+        </div>
+        
+        <div class="presence-cities">
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Mumbai</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Delhi</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Bangalore</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Chennai</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Kolkata</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Hyderabad</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Pune</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Ahmedabad</span>
+          </div>
+          <div class="presence-city">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Jaipur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section - Carousel -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Clients Say</h2>
+        <p>Trusted by industry leaders nationwide</p>
+      </div>
+      
+      <div id="testimonialsCarousel" class="carousel slide testimonials-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="d-flex justify-content-center">
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "YATHRA Solutions delivered and installed our elevators ahead of schedule. The quality and safety features are top-notch, and the entire team was professional and efficient."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1522075469751-cf8740e69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 1" class="author-img">
+                  <div class="author-info">
+                    <h4>Arjun S.</h4>
+                    <p>Project Manager, Apex Builders</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "The professionalism and expertise of the YATHRA team made our project a breeze. The final product exceeded our expectations, and we are thrilled with the results."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1606774900085-3b951475c754?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 2" class="author-img">
+                  <div class="author-info">
+                    <h4>Priya V.</h4>
+                    <p>Head of Operations, Metro City Mall</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <div class="d-flex justify-content-center">
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "Their technical support is phenomenal. We had a minor issue, and their team was on-site within an hour to resolve it. Truly 24/7 service."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1606774900085-3b951475c754?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 3" class="author-img">
+                  <div class="author-info">
+                    <h4>Ahmed R.</h4>
+                    <p>Building Manager, The Apex Tower</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "The energy efficiency of YATHRA elevators has significantly reduced our operational costs. The smart monitoring system is a game-changer for facility management."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 4" class="author-img">
+                  <div class="author-info">
+                    <h4>Rajesh K.</h4>
+                    <p>Facility Director, Tech Park</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <div class="d-flex justify-content-center">
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "We've been using YATHRA's maintenance services for 5 years now. Their proactive approach has prevented major breakdowns and kept our elevators running smoothly."
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 5" class="author-img">
+                  <div class="author-info">
+                    <h4>Meera T.</h4>
+                    <p>Property Manager, Sky Residences</p>
+                  </div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="testimonial-content">
+                  "The custom design team at YATHRA created an elevator system that perfectly matched our building's architecture. Functionality meets aesthetics!"
+                </div>
+                <div class="testimonial-author">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Client 6" class="author-img">
+                  <div class="author-info">
+                    <h4>Vikram M.</h4>
+                    <p>Architect, Heritage Complex</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Elevate Your Project?</h2>
+      <p>Contact our experts to find the perfect vertical transport solution for your building's unique needs.</p>
+      <a href="#" class="btn-cta">Get a Free Consultation</a>
+      
+      <!-- Added contact form -->
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea class="form-control" id="message" placeholder="Tell us about your project requirements" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Request Consultation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>About YATHRA</h3>
+          <p>Pioneering excellence in vertical transport technology across India with innovative elevator and escalator solutions.</p>
+          <div class="social-links">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Our Services</h3>
+          <ul class="footer-links">
+            <li><a href="#">Passenger Elevators</a></li>
+            <li><a href="#">Freight Elevators</a></li>
+            <li><a href="#">Home Elevators</a></li>
+            <li><a href="#">Escalators</a></li>
+            <li><a href="#">Maintenance</a></li>
+            <li><a href="#">Modernization</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul class="footer-links">
+            <li><i class="bi bi-geo-alt"></i> 123, Business Park, Mumbai, India</li>
+            <li><i class="bi bi-telephone"></i> +91 98765 43210</li>
+            <li><i class="bi bi-envelope"></i> info@yathrasolutions.com</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 YATHRA Solutions. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <div id="assistanceModal" class="custom-modal">
+    <div class="custom-modal-content text-center">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <div class="icon-circle"><i class="bi bi-headset"></i></div>
+      <h3>Need Expert Assistance?</h3>
+      <p class="text-muted">Our specialists are ready to help with your vertical transport needs.</p>
+      <div class="d-grid gap-3">
+        <a href="https://wa.me/919876543210" target="_blank" class="btn btn-whatsapp">
+          <i class="bi bi-whatsapp me-2"></i> Chat on WhatsApp
+        </a>
+        <a href="tel:+919876543210" class="btn btn-call">
+          <i class="bi bi-telephone-fill me-2"></i> Call Now
+        </a>
+      </div>
+      <small class="text-muted mt-3 d-block">Available 24/7 for emergency support</small>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // Disable right-click
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      return false;
+    });
+    
+    // Disable keyboard shortcuts for developer tools
+    document.addEventListener('keydown', function(e) {
+      // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+      if (e.keyCode === 123 || 
+          (e.ctrlKey && e.shiftKey && e.keyCode === 73) || 
+          (e.ctrlKey && e.shiftKey && e.keyCode === 74) || 
+          (e.ctrlKey && e.keyCode === 85)) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    
+    // Disable drag and drop of images
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+        return false;
+      }
+    });
+    
+    // Disable text selection for the entire document
+    document.addEventListener('selectstart', function(e) {
+      e.preventDefault();
+      return false;
+    });
+    
+    // Console warning message
+    console.clear();
+    console.log("%cStop! This is a browser feature intended for developers.", "color: red; font-size: 20px; font-weight: bold;");
+    console.log("%cIf someone told you to copy and paste something here, it's a scam.", "color: orange; font-size: 16px;");
+    
+    function closeModal() {
+      document.getElementById("assistanceModal").classList.remove("show");
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(() => {
+        document.getElementById("assistanceModal").classList.add("show");
+      }, 4000);
+      
+      // Animate stats counting
+      const statElements = document.querySelectorAll('.stat-number');
+      statElements.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        let count = 0;
+        const duration = 2000; // 2 seconds
+        const frameDuration = 1000 / 60; // 60fps
+        const totalFrames = Math.round(duration / frameDuration);
+        const easeOutQuad = t => t * (2 - t);
+        
+        const counter = setInterval(() => {
+          count++;
+          const progress = easeOutQuad(count / totalFrames);
+          const currentCount = Math.round(target * progress);
+          
+          stat.textContent = currentCount + (stat.getAttribute('data-count') === '98' ? '%' : '+');
+          
+          if (count === totalFrames) clearInterval(counter);
+        }, frameDuration);
+      });
+      
+      // Product filter functionality
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+      
+      // Show all products initially
+      productCards.forEach(card => {
+        card.style.display = 'block';
+      });
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active class from all buttons
+          filterBtns.forEach(b => b.classList.remove('active'));
+          // Add active class to clicked button
+          btn.classList.add('active');
+          
+          const filter = btn.getAttribute('data-filter');
+          
+          productCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+      
+      // Contact form submission
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        // Here you would normally send the data to a server
+        // For demo purposes, we'll just show a success message
+        
+        // Create success message
+        const successMessage = document.createElement('div');
+        successMessage.className = 'alert alert-success mt-3';
+        successMessage.textContent = `Thank you, ${name}! Your consultation request has been received. We'll contact you shortly at ${phone} or ${email}.`;
+        
+        // Reset form
+        contactForm.reset();
+        
+        // Add success message
+        contactForm.appendChild(successMessage);
+        
+        // Remove success message after 5 seconds
+        setTimeout(() => {
+          successMessage.remove();
+        }, 5000);
+      });
+      
+      // Add interactive floor indicators to tech elevator
+      const floorIndicators = document.querySelectorAll('.tech-elevator-system .floor-indicator');
+      const controlButtons = document.querySelectorAll('.tech-elevator-system .control-button');
+      const floorLights = document.querySelectorAll('.tech-elevator-system .floor-light');
+      
+      // Add active state to floor indicators based on elevator position
+      setInterval(() => {
+        const elevatorCar = document.querySelector('.tech-elevator-system .elevator-car');
+        const carBottom = parseInt(window.getComputedStyle(elevatorCar).bottom);
+        
+        // Remove active class from all indicators and lights
+        floorIndicators.forEach(indicator => indicator.classList.remove('active'));
+        floorLights.forEach(light => light.classList.remove('on'));
+        
+        // Add active class to current floor
+        if (carBottom < 60) {
+          floorIndicators[0].classList.add('active');
+          floorLights[0].classList.add('on');
+        } else if (carBottom >= 60 && carBottom < 135) {
+          floorIndicators[1].classList.add('active');
+          floorLights[1].classList.add('on');
+        } else if (carBottom >= 135 && carBottom < 210) {
+          floorIndicators[2].classList.add('active');
+          floorLights[2].classList.add('on');
+        } else {
+          floorIndicators[3].classList.add('active');
+          floorLights[3].classList.add('on');
+        }
+      }, 100);
+      
+      // Add click handlers to control buttons
+      controlButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          // Remove active class from all buttons
+          controlButtons.forEach(btn => btn.classList.remove('active'));
+          // Add active class to clicked button
+          button.classList.add('active');
+          
+          // Add visual feedback
+          button.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            button.style.transform = 'scale(1)';
+          }, 200);
+        });
+      });
+    });
+    
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // About section animations
+    gsap.from(".about-content h3", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".about-grid",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".about-content p", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      scrollTrigger: {
+        trigger: ".about-grid",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".about-image", {
+      x: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".about-grid",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".experience-badge", {
+      scale: 0,
+      opacity: 0,
+      duration: 0.8,
+      scrollTrigger: {
+        trigger: ".about-image",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".stat-item", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".stats-section",
+        start: "top 80%"
+      }
+    });
+    
+    // People Elevator Section animations
+    gsap.from(".elevator-building", {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".people-elevator-section",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".elevator-status", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.3,
+      scrollTrigger: {
+        trigger: ".people-elevator-section",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".safety-feature-item", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      delay: 0.5,
+      scrollTrigger: {
+        trigger: ".people-elevator-section",
+        start: "top 80%"
+      }
+    });
+    
+    // Services section animations
+    gsap.from(".service-card", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".services-grid",
+        start: "top 80%"
+      }
+    });
+    
+    // Why Choose section animations
+    gsap.from(".why-card", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".why-choose-grid",
+        start: "top 80%"
+      }
+    });
+    
+    // Technology Innovation section animations
+    gsap.from(".tech-hero h3", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".tech-hero",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-hero p", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      delay: 0.2,
+      scrollTrigger: {
+        trigger: ".tech-hero",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-feature-card", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".tech-features",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-demo-text h3", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".tech-demo",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-demo-text p", {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      delay: 0.2,
+      scrollTrigger: {
+        trigger: ".tech-demo",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-features-list li", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      delay: 0.4,
+      scrollTrigger: {
+        trigger: ".tech-demo",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-visual", {
+      x: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".tech-demo",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".tech-cta", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      scrollTrigger: {
+        trigger: ".tech-demo",
+        start: "bottom 80%"
+      }
+    });
+    
+    // Product Showcase section animations
+    gsap.from(".product-filter", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      scrollTrigger: {
+        trigger: ".products",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".product-card", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".products-grid",
+        start: "top 80%"
+      }
+    });
+    
+    // Safety Standards section animations
+    gsap.from(".safety-visual", {
+      x: -30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".safety-content",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".safety-info", {
+      x: 30,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".safety-content",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".safety-feature", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".safety-features",
+        start: "top 80%"
+      }
+    });
+    
+    // Nationwide Presence section animations
+    gsap.from(".india-map", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      scrollTrigger: {
+        trigger: ".presence-content",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".presence-stats", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: ".presence-stats",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".presence-cities", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.05,
+      scrollTrigger: {
+        trigger: ".presence-cities",
+        start: "top 80%"
+      }
+    });
+    
+    // Testimonials section animations
+    gsap.from(".testimonials-carousel", {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".testimonials",
+        start: "top 80%"
+      }
+    });
+    
+    // CTA section animations
+    gsap.from(".cta-section h2", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      scrollTrigger: {
+        trigger: ".cta-section",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".cta-section p", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.2,
+      scrollTrigger: {
+        trigger: ".cta-section",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".btn-cta", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.4,
+      scrollTrigger: {
+        trigger: ".cta-section",
+        start: "top 80%"
+      }
+    });
+    
+    gsap.from(".contact-form", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.6,
+      scrollTrigger: {
+        trigger: ".cta-section",
+        start: "top 80%"
+      }
+    });
+  </script>
+</body>
+</html>
